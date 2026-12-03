@@ -38,7 +38,7 @@ test('English retrieval has translated sources, valid destinations and distinct 
     if(anchor)assert.ok(html.includes(`id="${anchor}"`),d.url);
   }
   assert.equal(searchEnglishResearch('What are Jaehwan Kim’s current research areas?').sources[0].url,'/pages/research.html#research-overview');
-  assert.match(searchEnglishResearch('meeting intelligence manuscript review status').answer,/Eligible for publication/i);
+  assert.match(searchEnglishResearch('meeting intelligence manuscript review status').answer,/Published/i);
   assert.match(searchEnglishResearch('D-Testbed planned financial research').answer,/Planned research.*data are received/);
   assert.match(searchEnglishResearch('education').answer,/PhD|doctoral/i);
   assert.match(searchEnglishResearch('contact').answer,/ceo@xaikorea.ai.kr/);
@@ -50,7 +50,7 @@ test('research API accepts English and retains the default Korean search contrac
   try{
     const app=createApp(),env={DB:connection.db};
     const search=(body:unknown)=>app.request('http://localhost/api/research/search',{method:'POST',headers:{origin:'http://localhost','content-type':'application/json'},body:JSON.stringify(body)},env);
-    const en=await search({question:'meeting intelligence manuscript review status',language:'en'});assert.equal(en.status,200);assert.match(((await en.json()) as {answer:string}).answer,/Eligible for publication/i);
+    const en=await search({question:'meeting intelligence manuscript review status',language:'en'});assert.equal(en.status,200);assert.match(((await en.json()) as {answer:string}).answer,/Published/i);
     const ko=await search({question:'김재환 학력'});assert.equal(ko.status,200);assert.match(((await ko.json()) as {answer:string}).answer,/박사과정/);
     assert.equal((await search({question:'SDG',language:'xx'})).status,400);
   }finally{connection.close();}

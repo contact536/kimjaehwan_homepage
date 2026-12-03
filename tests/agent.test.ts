@@ -44,8 +44,8 @@ test('research search uses curated profile, preserves degree/application distinc
  assert.match(press.answer,/머니투데이 보도일 2026-08-03/);
  const manuscript=searchResearch('온프레미스 학술지 논문 심사');
  assert.ok(manuscript.sources.some(source=>source.url.endsWith('#jksci-meeting-pipeline-review')));
- assert.match(manuscript.answer,/한국컴퓨터정보학회논문지 학술지 투고 논문 3차 총평완료 · 게재가능 상태 기준일 2026-10-31/);
- assert.match(manuscript.answer,/2차 수정 후 게재/);
+ assert.match(manuscript.answer,/한국컴퓨터정보학회논문지 학술지 논문 게재 제31권/);
+ assert.match(manuscript.answer,/10.9708\/jksci.2026.31.11.101/);
  assert.match(manuscript.answer,/공개 범위: 저자 포함 원고 전체 PDF 17쪽. 원문 보기·다운로드 제공/);
  const sdg=searchResearch('연구 중인 SDG 논문');
  assert.ok(sdg.sources.some(source=>source.url.endsWith('#sdg-manuscripts')));

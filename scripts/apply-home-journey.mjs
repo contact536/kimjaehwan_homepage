@@ -44,12 +44,12 @@ const cooperationEntries = [
   linkLabel: '협력 내용 보기',
 }));
 const patentEntries = (profile.patentUpdates ?? []).map(item => ({date:item.date,title:item.timelineTitle,description:item.description,url:`/pages/patents.html#${item.id}`,linkLabel:'특허 이력 보기'}));
-const manuscriptEntries = submissions.manuscripts.filter(item => ['under_review', 'review_completed'].includes(item.status)).map(item => ({
-  date: item.statusAsOf.replaceAll('-', '.'),
+const manuscriptEntries = submissions.manuscripts.filter(item => ['under_review', 'review_completed', 'published'].includes(item.status)).map(item => ({
+  date: '2026.11',
   title: `${item.journal} ${item.statusLabel}`,
-  description: `온프레미스 회의 인텔리전스 파이프라인의 산출물 검증과 체크포인트 복구에 관한 연구입니다. ${item.statusAsOf.replaceAll('-', '.')} 기준, 직전 판정은 ‘${item.previousDecision}’이며 현재 ‘${item.statusLabel}’ 상태입니다.`,
+  description: `온프레미스 회의 인텔리전스 파이프라인의 산출물 검증과 체크포인트 복구를 연구한 논문이 ${item.citation}에 게재되었습니다.`,
   url: `/pages/publications.html#${item.id}`,
-  linkLabel: '투고 현황 보기',
+  linkLabel: '논문 보기',
 }));
 const entries = [...(profile.companyCredentials ?? []), ...careerEntries, ...(profile.milestones ?? []), ...membershipEntries, ...cooperationEntries, ...patentEntries, ...manuscriptEntries]
   .sort((left, right) => dateOrder(right) - dateOrder(left));

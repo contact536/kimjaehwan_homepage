@@ -13,7 +13,7 @@ const sectionLinks=[
   ['#kortaxarena','LLM 테스트'],
   ['#vision-research','산업용 Vision'],
   ['#manufacturing-agent-research','제조 AI 리뷰'],
-  ['#journal-under-review','회의 AI · 심사 현황'],
+  ['#journal-under-review','회의 AI · 학술지 논문'],
   ['#sdg-research','SDG · 환경·에너지'],
   ['#research-d-testbed-plan','D-테스트베드 · 예정 연구'],
   ['#research-shapfinch-data','금융데이터 연구'],
@@ -26,7 +26,7 @@ const descriptions={
   'about':'김재환 XAIKOREA 대표이사·AI 연구원 소개. aSSIST AI융합·SDG 복수학위 박사과정과 AI 검증·산업 응용·환경·에너지 연구 분야.',
   'research':'김재환의 연구 분야와 진행 현황. CLOA·TAXiA, KorTaxArena, 회의 인텔리전스, Vision·제조 AI 리뷰, SHAPFINCH, SDG 연구.',
   'projects':'XAIKOREA의 연구개발 프로젝트, 사내 연구·운영 도구, 공개 서비스와 개발 중인 AI 제품을 소개합니다.',
-  'publications':'김재환의 연구 중인 SDG·KorTaxArena·Vision·제조 AI 리뷰 원고, 회의 인텔리전스 논문 심사 현황, 학술대회 논문과 저서. 회의 인텔리전스 논문 원문 PDF와 연구 중인 원고의 첫 페이지를 제공합니다.',
+  'publications':'김재환의 연구 중인 SDG·KorTaxArena·Vision·제조 AI 리뷰 원고, 회의 인텔리전스 학술지 논문, 학술대회 논문과 저서. 회의 인텔리전스 논문 원문 PDF와 연구 중인 원고의 첫 페이지를 제공합니다.',
   'experience':'김재환의 연구 관심 분야, 학력·경력, 학술단체 회원자격, 학술대회 참가와 XAIKOREA 주요 이력.',
   'contact':'김재환 연구 협업 연락처. AI 근거·검증, 온프레미스 AI, 산업용 Vision·제조 AI, 금융데이터, SDG·환경·에너지 연구.',
   'assistant':'등록된 자료를 바탕으로 김재환의 AI·SDG 연구 분야, 진행 중인 원고와 심사 현황, 경력 및 XAIKOREA 프로젝트를 검색합니다.',
@@ -66,11 +66,11 @@ for(const [name,description] of Object.entries(descriptions)) {
   if(name==='publications') {
     if(!html.includes('/css/paper-preview.css')) html=html.replace('</head>','<link rel="stylesheet" href="/css/paper-preview.css"></head>');
     if(!html.includes('/js/paper-preview.js')) html=html.replace('</head>','<script defer src="/js/paper-preview.js"></script></head>');
-    html=html.replace(/<p class="kim-lead">[\s\S]*?<\/p>/,`<p class="kim-lead">진행 중인 연구 원고와 학술지 심사 현황, 학술대회 논문 및 저서를 소개합니다.</p><!-- research-scope:start --><nav class="manuscript-index" aria-label="논문과 자료 주제별 바로가기">${manuscriptLinks.map(l=>`<a href="${l.href}">${esc(l.label)}</a>`).join('')}</nav><!-- research-scope:end -->`);
+    html=html.replace(/<p class="kim-lead">[\s\S]*?<\/p>/,`<p class="kim-lead">게재된 학술지 논문과 진행 중인 연구 원고, 학술대회 논문 및 저서를 소개합니다.</p><!-- research-scope:start --><nav class="manuscript-index" aria-label="논문과 자료 주제별 바로가기">${manuscriptLinks.map(l=>`<a href="${l.href}">${esc(l.label)}</a>`).join('')}</nav><!-- research-scope:end -->`);
   }
   if(name==='projects') html=html.replace(/<p class="kim-lead">[\s\S]*?<\/p>/,'<p class="kim-lead">연구 성과의 실무 적용을 위한 XAIKOREA의 프로젝트, 사내 도구와 서비스·제품을 소개합니다.</p><!-- research-scope:start --><nav class="research-follow-links" aria-label="프로젝트 탐색"><a href="#internal-tools">회사 내부 연구·운영 도구 ↓</a><a href="#company-services">운영·공개 서비스 ↓</a><a href="/pages/research.html">연구 분야 · 논문 연구 →</a></nav><!-- research-scope:end -->');
   if(name==='contact') html=html.replace(/(<h2>연구와 협업을 제안해 주세요\.<\/h2>)<p>[\s\S]*?<\/p>/,`$1<p>${esc(overview.collaboration)}</p>`);
-  if(name==='sources') html=html.replace('<h1>프로필 자료 기준</h1>',`<h1>프로필 자료 기준</h1><!-- research-scope:start --><section class="research-scope" aria-labelledby="research-source-heading"><h2 id="research-source-heading">최신 연구 소개 기준</h2><p>SDG 7개 주제의 원고와 회의 인텔리전스 논문·심사 현황을 바탕으로 연구를 소개합니다. KorTaxArena 영문 개정 49안, Vision 영문 원고 v28, 제조 AI 리뷰 P27은 2026년 11월 3일 제공된 공동저자 반영 첫 페이지로 갱신했습니다.</p><p>진행 중인 원고는 ‘연구 중’으로, 회의 인텔리전스 논문은 ‘${esc(meetingManuscript.statusLabel)}’으로 표시합니다. 회의 인텔리전스 논문은 저자 포함 원고 전체 PDF를 열람·다운로드할 수 있으며, 다른 연구 중인 원고는 첫 페이지를 제공합니다.</p><a href="/pages/publications.html">연구 개요 · 원문 및 미리보기 →</a></section><!-- research-scope:end -->`);
+  if(name==='sources') html=html.replace('<h1>프로필 자료 기준</h1>',`<h1>프로필 자료 기준</h1><!-- research-scope:start --><section class="research-scope" aria-labelledby="research-source-heading"><h2 id="research-source-heading">최신 연구 소개 기준</h2><p>SDG 7개 주제의 원고와 회의 인텔리전스 학술지 논문을 바탕으로 연구를 소개합니다. KorTaxArena 영문 개정 49안, Vision 영문 원고 v28, 제조 AI 리뷰 P27은 2026년 11월 3일 제공된 공동저자 반영 첫 페이지로 갱신했습니다.</p><p>진행 중인 원고는 ‘연구 중’으로, 회의 인텔리전스 논문은 ‘${esc(meetingManuscript.statusLabel)}’ 상태로 표시합니다. 회의 인텔리전스 논문은 게재본과 저자 포함 원고 PDF를 열람·다운로드할 수 있으며, 다른 연구 중인 원고는 첫 페이지를 제공합니다.</p><a href="/pages/publications.html">연구 개요 · 원문 및 미리보기 →</a></section><!-- research-scope:end -->`);
   if(!html.includes('/css/research-overview.css')) html=html.replace('</head>','<link rel="stylesheet" href="/css/research-overview.css"></head>');
   fs.writeFileSync(file,html);
 }

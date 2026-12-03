@@ -21,9 +21,9 @@
     {
       "id": "on-premises-ai",
       "title": "온프레미스 회의 AI",
-      "label": "회의 인텔리전스 · 투고 논문",
+      "label": "회의 인텔리전스 · 게재 논문",
       "summary": "조직 내부에서 회의 음성을 처리하는 파이프라인을 대상으로 산출물 검증과 체크포인트 복구 방식을 설계하고 평가합니다.",
-      "links": [{"label": "연구 · 심사 현황", "anchor": "journal-under-review"}]
+      "links": [{"label": "연구 · 게재 논문", "anchor": "journal-under-review"}]
     },
     {
       "id": "manufacturing-ai",

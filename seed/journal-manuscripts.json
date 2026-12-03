@@ -5,11 +5,11 @@
       "title": "건설기업을 위한 보안형 온프레미스 회의 인텔리전스 파이프라인의 설계 및 개념검증(PoC)",
       "titleEn": "Design and PoC Validation of a Secure On-Premises Meeting Intelligence Pipeline for Construction Enterprises",
       "journal": "한국컴퓨터정보학회논문지",
-      "status": "review_completed",
-      "statusLabel": "3차 총평완료 · 게재가능",
+      "status": "published",
+      "statusLabel": "게재",
       "previousDecision": "2차 수정 후 게재",
       "reviewRound": 3,
-      "statusAsOf": "2026-10-31",
+      "statusAsOf": "2026-11-01",
       "summary": "온프레미스 회의 인텔리전스 파이프라인의 산출물 검증과 체크포인트 복구 방식을 설계하고 평가하는 연구입니다. 동일한 음성인식(ASR) 모델과 설정에서 전체 재시작, 구문 검사 기반 재사용, 해시·실행조건 결합 검증을 비교합니다. 이를 통해 장애 상황에서 전사 결과를 보존하고 정상 구간을 재사용하는 효과를 검토합니다.",
       "resultsSummary": "AMI test 녹음 16개의 처음 120초를 30초 구간으로 처리해 총 912회 실험(무장애 48회·장애 주입 864회)을 수행했습니다. 전체 재시작과 결합 검증은 모든 장애 주입 실행에서 기준 전사를 보존했습니다. 세 번째 구간 저장 후 단순 중단 조건에서 녹음별 복구 지연 중앙값의 평균은 결합 검증 26.19초, 전체 재시작 83.52초였습니다. 녹음별 쌍체 비교에서 지연 감소는 약 57.3초였습니다.",
       "keywords": [
@@ -20,10 +20,10 @@
         "장애 주입"
       ],
       "firstPage": {
-        "image": "/assets/publications/jksci-meeting-pipeline-first-page-20261031.png",
-        "width": 1415,
-        "height": 2000,
-        "label": "저자 포함 원고 · 첫 페이지"
+        "image": "/assets/publications/jksci-published-first-page-202611.png",
+        "width": 1132,
+        "height": 1600,
+        "label": "학술지 게재본 · 첫 페이지"
       },
       "fullText": {
         "url": "/assets/publications/jksci-meeting-pipeline-full-text-20261030.pdf",
@@ -32,13 +32,23 @@
         "pages": 17,
         "bytes": 1235874
       },
-      "source": "사용자 제공 학술지 투고정보·3차 총평완료 및 게재가능 판정 화면 · 2026.10.31 확인",
+      "source": "한국컴퓨터정보학회논문지 제31권 제11호 표지·목차·통합본",
       "englishFullText": {
         "url": "/assets/publications/jksci-meeting-pipeline-english-full-text-20261031.pdf?v=63f11b997c51",
         "downloadName": "JKSCI_Manuscript_English_Authors_Revised.pdf",
         "label": "저자 포함 영문 원고",
         "pages": 22,
         "bytes": 1187544
+      },
+      "citation": "제31권 제11호 (2026년 11월), 101–115쪽",
+      "doi": "10.9708/jksci.2026.31.11.101",
+      "authors": "김재환, 윤재성, 이종석, 김경민",
+      "publishedFullText": {
+        "url": "/assets/publications/jksci-published-2026-31-11-101.pdf",
+        "downloadName": "JKSCI_2026_31_11_101-115.pdf",
+        "label": "학술지 게재본",
+        "pages": 15,
+        "bytes": 1136628
       }
     }
   ]
